@@ -3709,8 +3709,10 @@ bool Style::drawPanelButtonCommandPrimitive(const QStyleOption *option, QPainter
         }
 
     } else {
-        // match color to the window background
-        QColor buttonColor(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+        // match color to the window background (disabled)
+        // QColor buttonColor(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+        // don't match color to the window background
+        QColor buttonColor(palette.color(QPalette::Button));
 
         // merge button color with highlight in case of default button
         if (enabled && buttonOption && (buttonOption->features & QStyleOptionButton::DefaultButton)) {
@@ -3786,8 +3788,10 @@ bool Style::drawPanelButtonToolPrimitive(const QStyleOption *option, QPainter *p
                 tiles &= ~TileSet::Right;
         }
 
-        // match button color to window background
-        const QColor buttonColor(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+        // match button color to window background (disabled)
+        // const QColor buttonColor(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+        // don't match button color to window background
+        const QColor buttonColor(palette.color(QPalette::Button));
 
         // render slab
         renderButtonSlab(painter, rect, buttonColor, styleOptions, opacity, mode, tiles);
@@ -4146,9 +4150,11 @@ bool Style::drawIndicatorCheckBoxPrimitive(const QStyleOption *option, QPainter 
     else
         checkBoxState = CheckOff;
 
-    // match button color to window background
-    QPalette palette(option->palette);
+    // match button color to window background (disabled)
+    // QPalette palette(option->palette);
     palette.setColor(QPalette::Button, _helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+    // don't match button color to window background
+    QPalette palette(option->palette);
 
     // animation state: mouseOver has precedence over focus
     _animations->widgetStateEngine().updateState(widget, AnimationHover, mouseOver);
@@ -4190,8 +4196,10 @@ bool Style::drawIndicatorRadioButtonPrimitive(const QStyleOption *option, QPaint
         checkBoxState = CheckOff;
 
     // match button color to window background
+    // QPalette palette(option->palette);
+    // palette.setColor(QPalette::Button, _helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+    // don't match button color to window background
     QPalette palette(option->palette);
-    palette.setColor(QPalette::Button, _helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
 
     // animation state: mouseOver has precedence over focus
     _animations->widgetStateEngine().updateState(widget, AnimationHover, mouseOver);
@@ -4231,9 +4239,10 @@ bool Style::drawIndicatorButtonDropDownPrimitive(const QStyleOption *option, QPa
     const bool sunken(enabled && (state & State_Sunken));
     const bool reverseLayout(option->direction == Qt::RightToLeft);
 
-    // match button color to window background
+    // match button color to window background (disabled)
     const QColor highlight(_helper->hoverColor(palette));
-    const QColor background(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+    //const QColor background(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+    const QColor buttonColor(palette.color(QPalette::Button));
     StyleOptions styleOptions;
     if (hasFocus)
         styleOptions |= Focus;
@@ -6796,8 +6805,11 @@ bool Style::drawComboBoxComplexControl(const QStyleOptionComplex *option, QPaint
             const AnimationMode mode(_animations->inputWidgetEngine().buttonAnimationMode(widget));
             const qreal opacity(_animations->inputWidgetEngine().buttonOpacity(widget));
 
-            // blend button color to the background
-            const QColor buttonColor(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+            // blend button color to the background (disabled)
+            // const QColor buttonColor(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+            // const QRect slabRect(rect);
+            // paint the button without blending with the background
+            const QColor buttonColor(palette.color(QPalette::Button));
             const QRect slabRect(rect);
 
             if (flat) {
