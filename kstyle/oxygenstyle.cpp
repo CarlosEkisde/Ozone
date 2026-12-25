@@ -8030,8 +8030,8 @@ void Style::renderScrollBarHandle(QPainter *painter,
     // contents
     const QColor mid(_helper->calcMidColor(color));
     QLinearGradient gradient(rect.topLeft(), rect.bottomLeft());
-    gradient.setColorAt(0, color);
-    gradient.setColorAt(1, mid);
+    gradient.setColorAt(0, light);
+    gradient.setColorAt(1, color);
     painter->setPen(Qt::NoPen);
     painter->setBrush(gradient);
     painter->drawRoundedRect(insideMargin(rect, 1), radius - 2, radius - 2);
