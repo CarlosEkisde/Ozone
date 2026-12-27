@@ -4152,7 +4152,7 @@ bool Style::drawIndicatorCheckBoxPrimitive(const QStyleOption *option, QPainter 
 
     // match button color to window background (disabled)
     // QPalette palette(option->palette);
-    palette.setColor(QPalette::Button, _helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+    // palette.setColor(QPalette::Button, _helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
     // don't match button color to window background
     QPalette palette(option->palette);
 
