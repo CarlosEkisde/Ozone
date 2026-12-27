@@ -4241,7 +4241,7 @@ bool Style::drawIndicatorButtonDropDownPrimitive(const QStyleOption *option, QPa
 
     // match button color to window background (disabled)
     const QColor highlight(_helper->hoverColor(palette));
-    //const QColor background(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
+    // const QColor background(_helper->backgroundColor(palette.color(QPalette::Button), widget, rect.center()));
     const QColor buttonColor(palette.color(QPalette::Button));
     StyleOptions styleOptions;
     if (hasFocus)
@@ -4267,7 +4267,7 @@ bool Style::drawIndicatorButtonDropDownPrimitive(const QStyleOption *option, QPa
         tiles &= ~TileSet::Left;
 
     painter->setClipRect(rect, Qt::IntersectClip);
-    renderButtonSlab(painter, rect, background, styleOptions, opacity, mode, tiles);
+    renderButtonSlab(painter, rect, buttonColor, styleOptions, opacity, mode, tiles);
 
     // draw separating vertical line
     const QColor color(palette.color(QPalette::Button));
