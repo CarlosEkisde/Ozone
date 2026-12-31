@@ -85,7 +85,7 @@ QPixmap DecoHelper::windecoButton(const QColor &color, const QColor &glow, bool 
                 lg.setColorAt(0, dark);
             } else {
                 lg.setColorAt(0, light);
-                lg.setColorAt(1, dark);
+                lg.setColorAt(1, color);
             }
 
             const QRectF r(0.5 * (18 - 12.33), 1.665, 12.33, 12.33);
